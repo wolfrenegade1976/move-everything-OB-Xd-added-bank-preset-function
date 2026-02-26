@@ -1,0 +1,49 @@
+{
+  "id": "obxd",
+  "name": "OB-Xd",
+  "abbrev": "OB",
+  "version": "0.3.9",
+  "description": "Virtual analog synthesizer based on Oberheim OB-X",
+  "author": "reales (port: charlesvestal)",
+  "license": "GPL-3.0",
+  "ui": "ui.js",
+  "dsp": "dsp.so",
+  "api_version": 2,
+  "capabilities": {
+    "audio_out": true,
+    "audio_in": false,
+    "midi_in": true,
+    "midi_out": false,
+    "aftertouch": true,
+    "chainable": true,
+    "component_type": "sound_generator",
+    "ui_hierarchy": {
+      "levels": {
+        "root": {
+          "name": "OB-Xd",
+          "list_param": "preset",
+          "count_param": "preset_count",
+          "name_param": "preset_name",
+          "params": [
+            { "level": "banks", "label": "Bank" },
+            "cutoff",
+            "resonance",
+            "filter_env",
+            "attack",
+            "decay",
+            "sustain",
+            "release"
+          ],
+          "knobs": ["cutoff", "resonance", "filter_env", "attack", "decay", "sustain", "release", "osc_mix"]
+        },
+        "banks": {
+          "name": "Banks",
+          "label": "Select Bank",
+          "items_param": "banks_list",
+          "select_param": "bank",
+          "navigate_to": "root"
+        }
+      }
+    }
+  }
+}
